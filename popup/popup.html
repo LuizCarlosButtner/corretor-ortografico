@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corretor Ortográfico</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="popup-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3L2 7V9H22V7L12 3Z" fill="#00d2ff" opacity="0.5"/>
+          <path d="M5 14L2 21H4.5L5.5 18H10.5L11.5 21H14L11 14H5ZM6.3 16L8 12.5L9.7 16H6.3Z" fill="#00d2ff"/>
+          <path d="M16 9L18 11L22 7" stroke="#00c853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="popup-title">Corretor</span>
+      </div>
+      <label class="toggle-switch" id="toggle-container">
+        <input type="checkbox" id="toggle-enabled" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Status -->
+    <div class="popup-status" id="popup-status">
+      <div class="status-dot active" id="status-dot"></div>
+      <span id="status-text">Ativo</span>
+    </div>
+
+    <!-- Idioma -->
+    <div class="popup-section">
+      <label class="popup-label" for="language-select">Idioma</label>
+      <select id="language-select" class="popup-select">
+        <option value="pt-BR">🇧🇷 Português (Brasil)</option>
+        <option value="pt-PT">🇵🇹 Português (Portugal)</option>
+        <option value="en-US">🇺🇸 English (US)</option>
+        <option value="en-GB">🇬🇧 English (UK)</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de-DE">🇩🇪 Deutsch</option>
+        <option value="auto">🌐 Auto-detectar</option>
+      </select>
+    </div>
+
+    <!-- Tipos de verificação -->
+    <div class="popup-section">
+      <label class="popup-label">Verificar</label>
+      <div class="check-options">
+        <label class="check-option">
+          <input type="checkbox" id="check-spelling" checked>
+          <span class="check-dot spelling"></span>
+          <span>Ortografia</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" id="check-grammar" checked>
+          <span class="check-dot grammar"></span>
+          <span>Gramática</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" id="check-style" checked>
+          <span class="check-dot style"></span>
+          <span>Estilo</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <a href="options/options.html" target="_blank" class="popup-link" id="open-options">⚙️ Configurações</a>
+      <span class="popup-attribution">Powered by <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a></span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

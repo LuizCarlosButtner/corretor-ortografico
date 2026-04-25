@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corretor Ortográfico — Configurações</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <!-- Header -->
+    <header class="options-header">
+      <div class="options-logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3L2 7V9H22V7L12 3Z" fill="#00d2ff" opacity="0.5"/>
+          <path d="M5 14L2 21H4.5L5.5 18H10.5L11.5 21H14L11 14H5ZM6.3 16L8 12.5L9.7 16H6.3Z" fill="#00d2ff"/>
+          <path d="M16 9L18 11L22 7" stroke="#00c853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1 class="options-title">Corretor Ortográfico</h1>
+          <p class="options-subtitle">Configurações avançadas</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="options-main">
+      <!-- Idioma -->
+      <section class="options-card">
+        <h2 class="card-title">🌍 Idioma</h2>
+        <div class="card-content">
+          <label class="field-label" for="opt-language">Idioma padrão</label>
+          <select id="opt-language" class="field-select">
+            <option value="pt-BR">🇧🇷 Português (Brasil)</option>
+            <option value="pt-PT">🇵🇹 Português (Portugal)</option>
+            <option value="en-US">🇺🇸 English (US)</option>
+            <option value="en-GB">🇬🇧 English (UK)</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de-DE">🇩🇪 Deutsch</option>
+            <option value="auto">🌐 Auto-detectar</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Verificação -->
+      <section class="options-card">
+        <h2 class="card-title">🔍 Tipos de Verificação</h2>
+        <div class="card-content">
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-name">🔴 Ortografia</span>
+              <span class="toggle-desc">Palavras escritas incorretamente</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="opt-spelling" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </label>
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-name">🔵 Gramática</span>
+              <span class="toggle-desc">Erros de concordância e regência</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="opt-grammar" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </label>
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-name">🟡 Estilo</span>
+              <span class="toggle-desc">Redundâncias e sugestões de estilo</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="opt-style" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </label>
+        </div>
+      </section>
+
+      <!-- Debounce -->
+      <section class="options-card">
+        <h2 class="card-title">⏱️ Tempo de Espera</h2>
+        <div class="card-content">
+          <label class="field-label" for="opt-debounce">Esperar antes de verificar (ms)</label>
+          <div class="range-container">
+            <input type="range" id="opt-debounce" min="300" max="2000" step="100" value="800" class="field-range">
+            <span id="debounce-value" class="range-value">800ms</span>
+          </div>
+          <p class="field-hint">Tempo que a extensão espera após você parar de digitar para iniciar a verificação.</p>
+        </div>
+      </section>
+
+      <!-- Dicionário Pessoal -->
+      <section class="options-card">
+        <h2 class="card-title">📖 Dicionário Pessoal</h2>
+        <div class="card-content">
+          <div class="dict-add-row">
+            <input type="text" id="dict-new-word" class="field-input" placeholder="Adicionar nova palavra...">
+            <button id="dict-add-btn" class="btn-primary">Adicionar</button>
+          </div>
+          <div id="dict-list" class="dict-list">
+            <!-- Palavras do dicionário serão inseridas aqui -->
+          </div>
+          <div class="dict-actions">
+            <button id="dict-export" class="btn-secondary">📤 Exportar</button>
+            <button id="dict-import" class="btn-secondary">📥 Importar</button>
+            <input type="file" id="dict-import-file" accept=".json" style="display:none;">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="options-footer">
+      <span class="options-version">v1.0.0</span>
+      <span class="options-attribution">Powered by <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a></span>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

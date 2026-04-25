@@ -1,0 +1,421 @@
+/* ═══════════════════════════════════════════════════════════
+   Corretor Ortográfico — WhatsApp Web Styles
+   Estilos do botão Corrigir, cores do botão Enviar,
+   e painel de correções flutuante.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Google Font ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Botão Corrigir ──────────────────────────────────────── */
+.corretor-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 210, 255, 0.1);
+  color: #8696a0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-right: 4px;
+  flex-shrink: 0;
+  outline: none;
+  z-index: 10;
+}
+
+.corretor-btn:hover {
+  background: rgba(0, 210, 255, 0.2);
+  color: #00d2ff;
+  transform: scale(1.1);
+}
+
+.corretor-btn:active {
+  transform: scale(0.95);
+}
+
+.corretor-btn.has-errors {
+  background: rgba(255, 107, 107, 0.15);
+  color: #ff6b6b;
+  animation: corretor-pulse-error 2s infinite;
+}
+
+.corretor-btn.has-errors:hover {
+  background: rgba(255, 107, 107, 0.25);
+  color: #ff5252;
+}
+
+.corretor-btn.all-good {
+  background: rgba(0, 200, 83, 0.15);
+  color: #00c853;
+}
+
+.corretor-btn.all-good:hover {
+  background: rgba(0, 200, 83, 0.25);
+}
+
+/* ── Badge ───────────────────────────────────────────────── */
+.corretor-btn-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+  animation: corretor-badge-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ── Cor do botão Enviar ─────────────────────────────────── */
+.corretor-send-error {
+  position: relative;
+}
+
+.corretor-send-error::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 107, 107, 0.2);
+  animation: corretor-pulse-error 2s infinite;
+  pointer-events: none;
+}
+
+.corretor-send-error svg,
+.corretor-send-error span[data-icon] {
+  filter: hue-rotate(-40deg) saturate(2) brightness(1.2);
+}
+
+/* Aplicar cor vermelha diretamente via CSS */
+.corretor-send-error,
+.corretor-send-error * {
+  color: #ff6b6b !important;
+}
+
+.corretor-send-ok,
+.corretor-send-ok * {
+  color: #00c853 !important;
+}
+
+.corretor-send-ok {
+  position: relative;
+}
+
+.corretor-send-ok::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(0, 200, 83, 0.15);
+  pointer-events: none;
+  animation: corretor-glow-ok 1.5s ease-in-out;
+}
+
+/* ── Painel de Correções ─────────────────────────────────── */
+.corretor-panel {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  max-height: 350px;
+  background: rgba(30, 30, 46, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px 16px 0 0;
+  box-shadow:
+    0 -8px 32px rgba(0, 0, 0, 0.3),
+    0 -2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  z-index: 9999;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.corretor-panel-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Panel Header ────────────────────────────────────────── */
+.corretor-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.corretor-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e4e6eb;
+  letter-spacing: -0.01em;
+}
+
+.corretor-panel-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: #8696a0;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.corretor-panel-close:hover {
+  background: rgba(255, 107, 107, 0.2);
+  color: #ff6b6b;
+}
+
+/* ── Panel Body ──────────────────────────────────────────── */
+.corretor-panel-body {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.corretor-panel-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.corretor-panel-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.corretor-panel-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.corretor-panel-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ── All Good State ──────────────────────────────────────── */
+.corretor-all-good {
+  text-align: center;
+  padding: 24px 14px !important;
+}
+
+.corretor-all-good p {
+  color: #00c853;
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ── Error Cards ─────────────────────────────────────────── */
+.corretor-error-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 12px 14px;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.corretor-error-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.corretor-error-card.error-spelling {
+  border-left-color: #ff6b6b;
+}
+
+.corretor-error-card.error-grammar {
+  border-left-color: #4ecdc4;
+}
+
+.corretor-error-card.error-style {
+  border-left-color: #ffe66d;
+}
+
+.corretor-error-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.corretor-error-type {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8696a0;
+}
+
+.corretor-add-dict {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+  opacity: 0.6;
+}
+
+.corretor-add-dict:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.corretor-error-word {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ff6b6b;
+  margin-bottom: 4px;
+  font-style: italic;
+}
+
+.error-grammar .corretor-error-word {
+  color: #4ecdc4;
+}
+
+.error-style .corretor-error-word {
+  color: #ffe66d;
+}
+
+.corretor-error-message {
+  font-size: 12px;
+  color: #8696a0;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+/* ── Suggestion Buttons ──────────────────────────────────── */
+.corretor-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.corretor-suggestion-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  background: rgba(0, 210, 255, 0.08);
+  color: #00d2ff;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.corretor-suggestion-btn:hover {
+  background: rgba(0, 210, 255, 0.2);
+  border-color: rgba(0, 210, 255, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 210, 255, 0.2);
+}
+
+.corretor-suggestion-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Panel Footer ────────────────────────────────────────── */
+.corretor-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.corretor-fix-all-btn {
+  padding: 8px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: -0.01em;
+}
+
+.corretor-fix-all-btn:hover {
+  background: linear-gradient(135deg, #00e5ff, #4a8be5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 210, 255, 0.3);
+}
+
+.corretor-fix-all-btn:active {
+  transform: translateY(0);
+}
+
+.corretor-attribution {
+  font-size: 10px;
+  color: #5a6670;
+}
+
+.corretor-attribution a {
+  color: #8696a0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.corretor-attribution a:hover {
+  color: #00d2ff;
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes corretor-pulse-error {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 107, 107, 0);
+  }
+}
+
+@keyframes corretor-glow-ok {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(0, 200, 83, 0);
+  }
+}
+
+@keyframes corretor-badge-pop {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
