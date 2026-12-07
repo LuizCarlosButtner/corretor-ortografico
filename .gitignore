@@ -1,0 +1,48 @@
+# >>> guardiao-github-privado (nao remover)
+# Segredos e variaveis locais (nunca subir para Git/GitHub)
+.env
+.env.*
+!.env.example
+!.env.exemplo
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+vault.key
+credentials.yml
+credentials.yaml
+credentials.json
+oauth_creds.json
+oauth-token*.json
+oauth_token*.json
+client_secret*.json
+api_key.*
+secrets/
+# Bancos locais, sessoes e logs sensiveis
+*.sqlite
+*.sqlite3
+*.db
+*.log
+logs/
+.wt-profile/
+.pw-browsers/
+.aider.chat.history.md
+.aider.tags.cache*
+# Capturas de rede e imagens pesadas
+*.pcap
+*.pcapng
+*.iso
+*.squashfs
+# Dependencias e artefatos de sistema
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+# <<< guardiao-github-privado
